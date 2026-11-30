@@ -85,9 +85,11 @@ object WebjarRoute:
 
   val defaultExtensions = Set(
     ".js",
+    ".mjs",
     ".css",
     ".html",
     ".json",
+    ".map",
     ".jpg",
     ".png",
     ".eot",
