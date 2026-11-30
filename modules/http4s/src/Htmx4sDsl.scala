@@ -7,7 +7,7 @@ import cats.Functor
 import cats.effect.*
 import cats.syntax.all.*
 
-import htmx4s.http4s.headers.HxTrigger
+import htmx4s.http4s.headers.HxSource
 import htmx4s.http4s.headers.Vary
 
 trait Htmx4sDsl[F[_]] extends Http4sDsl[F]:
@@ -22,19 +22,19 @@ trait Htmx4sDsl[F[_]] extends Http4sDsl[F]:
     def vary[H](using Header[H, ?]): F[Response[F]] =
       self.map(_.putHeaders(Vary.of[H]))
 
-    def varyHxTrigger: F[Response[F]] =
-      vary[HxTrigger]
+    def varyHxSource: F[Response[F]] =
+      vary[HxSource]
 
   extension [F[_]](self: Response[F])
     def vary[H](using Header[H, ?]): Response[F] =
       self.putHeaders(Vary.of[H])
 
-    def varyHxTrigger: Response[F] =
-      vary[HxTrigger]
+    def varyHxSource: Response[F] =
+      vary[HxSource]
 
-  extension [F[_]: Functor](self: Option[HxTrigger])
+  extension [F[_]: Functor](self: Option[HxSource])
     def when(f: Option[String] => F[Response[F]]): F[Response[F]] =
-      f(self.map(_.name)).varyHxTrigger
+      f(self.flatMap(_.id)).varyHxSource
 
     def cond(
         c: String => Boolean
