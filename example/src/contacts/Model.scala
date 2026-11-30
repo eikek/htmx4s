@@ -19,11 +19,6 @@ object Model:
       page: Int
   )
 
-  final case class SelectedIds(selectedId: List[Long])
-  object SelectedIds:
-    given FormDataDecoder[SelectedIds] =
-      listOf[Long]("selectedId").map(SelectedIds.apply)
-
   final case class ContactEditForm(
       firstName: String,
       lastName: String,

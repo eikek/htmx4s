@@ -5,7 +5,6 @@
 //| - com.lihaoyi::mill-contrib-buildinfo:$MILL_VERSION
 //| - com.lihaoyi::mill-contrib-jmh:$MILL_VERSION
 //| - com.goyeau::mill-scalafix::0.6.0
-//| - com.vladsch.flexmark:flexmark-all:0.64.8
 //| - org.eclipse.jgit:org.eclipse.jgit:7.1.0.202411261347-r
 package build
 
@@ -76,8 +75,7 @@ object `package` extends Module with CiModule { outer =>
           .withSuperclasses(List("Util[Builder, Output, FragT]"))
           .noCompanion
       )
-      .modifyCoreAttrs(_.enabled)
-      .modifyAdditionalAttrs(_.enabled)
+      .modifyAttributes(_.enabled)
 
     def generatedSources: T[Seq[PathRef]] = Task(persistent = true) {
       generateHtmxFiles()
@@ -112,6 +110,6 @@ object `package` extends Module with CiModule { outer =>
 
   object docs extends MdocModule {
     def mdocSources = Task.Sources(super.moduleDir / "readme.md")
-    def moduleDeps = Seq(constants, scalatags)
+    def moduleDeps = Seq(constants, scalatags, http4s)
   }
 }

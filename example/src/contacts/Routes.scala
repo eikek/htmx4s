@@ -5,6 +5,7 @@ import org.http4s.headers.Location
 import org.http4s.implicits.*
 import org.http4s.scalatags.*
 
+import cats.data.Validated
 import cats.effect.*
 import cats.syntax.all.*
 
@@ -12,7 +13,7 @@ import htmx4s.example.contacts.Model.*
 import htmx4s.example.contacts.Views.notFoundPage
 import htmx4s.example.lib.Model.*
 import htmx4s.http4s.Htmx4sDsl
-import htmx4s.http4s.headers.HxTrigger
+import htmx4s.http4s.headers.HxSource
 
 final class Routes[F[_]: Async](api: RoutesApi[F]) extends Htmx4sDsl[F]:
   def routes: HttpRoutes[F] = HttpRoutes.of:
@@ -20,7 +21,7 @@ final class Routes[F[_]: Async](api: RoutesApi[F]) extends Htmx4sDsl[F]:
       for {
         result <- api.search(q, p)
         resp <- req.headers
-          .get[HxTrigger]
+          .get[HxSource]
           .whenIn(Views.searchControls)(
             Ok(Views.contactTable(result, p.getOrElse(1))),
             Ok(
@@ -82,10 +83,9 @@ final class Routes[F[_]: Async](api: RoutesApi[F]) extends Htmx4sDsl[F]:
         )
       } yield resp
 
-    case req @ DELETE -> Root / "contacts" =>
+    case DELETE -> Root / "contacts" :? Params.SelectedId(Validated.Valid(ids)) =>
       for {
-        ids <- req.as[SelectedIds]
-        _ <- ids.selectedId.traverse(api.delete)
+        _ <- ids.traverse(api.delete)
         all <- api.search(None, None)
         resp <- Ok(Views.contactListPage(ContactListPage(all, None, 1)))
       } yield resp

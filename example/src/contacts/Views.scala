@@ -41,7 +41,7 @@ object Views:
         ),
         body(
           cls := "container mx-auto mx-2 bg-white text-gray-900 dark:bg-slate-800 dark:text-slate-100",
-          attr.hxBoost := true,
+          attr.hxBoost.inherited := true,
           h1(cls := "text-3xl font-bold my-4", "Htmx+Scala Contact App"),
           content
         )
@@ -81,7 +81,7 @@ object Views:
 
   def errorList(errors: List[String]): TypedTag[String] =
     val hidden = if (errors.isEmpty) "hidden" else ""
-    ul(attr.`class` := s"text-red-500 $hidden", errors.map(m => li(m)))
+    ul(attr.`class` := s"error-list text-red-500 $hidden", errors.map(m => li(m)))
 
   def errorList(
       errors: Option[Errors],
@@ -223,7 +223,7 @@ object Views:
             a(
               cls := Style.btn,
               attr.hxGet := "/ui/contacts",
-              attr.hxInclude := "#search",
+              attr.hxInclude := s"#${Id.searchInput}",
               attr.hxTarget := "table",
               attr.id := Id.searchBtn,
               attr.hxPushUrl := true,
@@ -257,6 +257,7 @@ object Views:
             a(
               cls := Style.btn,
               attr.hxDelete := "/ui/contacts",
+              attr.hxInclude := "closest form",
               attr.hxConfirm := "Are you sure?",
               attr.hxTarget := "body",
               "Delete selected contacts"

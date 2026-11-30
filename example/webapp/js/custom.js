@@ -1,7 +1,7 @@
 // Flag htmx requests to get htmx, and flag it being sent from htmx
 // https://github.com/bigskysoftware/htmx/issues/1229
-document.addEventListener('htmx:configRequest', evt => {
-    evt.detail.headers['Accept'] = 'text/html;hx=1'
+document.addEventListener('htmx:config:request', evt => {
+    evt.detail.ctx.request.headers['Accept'] = 'text/html;hx=1'
 });
 
 const C = {

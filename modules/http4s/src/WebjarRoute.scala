@@ -54,8 +54,8 @@ final class WebjarRoute[F[_]: Sync](
         OptionT.none
 
 object WebjarRoute:
-  def forHtmx[F[_]: Sync] = WebjarRoute[F](Seq(Webjar.htmx2))
-  def withHtmx[F[_]: Sync](more: Webjar*) = WebjarRoute[F](Webjar.htmx2 +: more)
+  def forHtmx[F[_]: Sync] = WebjarRoute[F](Seq(Webjar.htmxCurrent))
+  def withHtmx[F[_]: Sync](more: Webjar*) = WebjarRoute[F](Webjar.htmxCurrent +: more)
 
   /** Webjar info required to serve its files. The webjar is expected to be available from
     * the current class loader.
@@ -81,7 +81,7 @@ object WebjarRoute:
     def apply(segment: String)(name: String, version: String, path: String*): Webjar =
       Webjar(segment, name, version, path.toList)
     def htmx(version: String): Webjar = Webjar("htmx")("htmx.org", version, "dist")
-    val htmx2 = htmx(HtmxCurrentVersion.value)
+    val htmxCurrent = htmx(HtmxCurrentVersion.value)
 
   val defaultExtensions = Set(
     ".js",
