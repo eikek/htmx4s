@@ -1,4 +1,5 @@
-//| mill-version: 1.0.3
+//| mill-version: 1.3.1
+//| mill-jvm-version: system
 //| mvnDeps:
 //| - io.github.hoangmaihuy::mill-universal-packager::0.2.0
 //| - com.lihaoyi::mill-contrib-buildinfo:$MILL_VERSION
@@ -45,6 +46,11 @@ object `package` extends Module with CiModule { outer =>
     os.copy(src, trg, replaceExisting = true)
   }
 
+  def showDepUpdates(ev: api.Evaluator) = Task.Command(exclusive=true) {
+    ev.evaluate(Seq("mill.scalalib.Dependency/showUpdates"))
+    ()
+  }
+()
   def headCommit = Task.Input(Version.headCommit)
 
   object constants extends Htmx4sModule with Htmx4sPublishModule with HtmxGeneratorModule {

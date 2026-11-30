@@ -93,14 +93,16 @@ trait Htmx4sPublishModule extends PublishModule with SonatypeCentralPublishModul
 object Tasks {
   def find(ev: Evaluator, cmd: String) =
     ev.resolveTasks(Seq(s"__.$cmd"), SelectMode.Separated, true, true).get
+
+  def asUnit(task: Task[?]): Task[Unit] = task.map(_ => ())
 }
 
 trait CiModule extends Module {
   def ci(ev: Evaluator) = {
-    val checkStyles = Tasks.find(ev, "checkStyle")
-    val publish = Tasks.find(ev, "publishLocal")
-    val readme = Tasks.find(ev, "mdoc")
-    val tests = Tasks.find(ev, "test")
+    val checkStyles = Tasks.find(ev, "checkStyle").map(Tasks.asUnit)
+    val publish = Tasks.find(ev, "publishLocal").map(Tasks.asUnit)
+    val readme = Tasks.find(ev, "mdoc").map(Tasks.asUnit)
+    val tests = Tasks.find(ev, "test").map(Tasks.asUnit)
     Task.Command(exclusive = true) {
       Task.sequence(checkStyles ++ tests ++ readme ++ publish)()
       ()
